@@ -32,7 +32,7 @@ if("${CMAKE_UTIL_FILE}" STREQUAL "")
                     COMMAND_ERROR_IS_FATAL "ANY"
                 )]]
                 execute_process(
-                    COMMAND "${CONAN_COMMAND}" "install" "--tool-requires=exqudens-cmake/0.0.1@${CONAN_USER}/${CONAN_CHANNEL}" "--deployer" "direct_deploy" "--deployer-folder" "${CMAKE_SOURCE_DIR}/build/dependencies"
+                    COMMAND "${CONAN_COMMAND}" "install" "--envs-generation" "false" "--tool-requires" "exqudens-cmake/0.0.1@${CONAN_USER}/${CONAN_CHANNEL}" "--deployer" "direct_deploy" "--deployer-folder" "${CMAKE_SOURCE_DIR}/build/dependencies"
                     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
                     COMMAND_ECHO "STDOUT"
                     ENCODING "UTF-8"
@@ -88,6 +88,12 @@ string(STRIP "${RAW_VERSION}" VERSION)
 project("${NAME}" VERSION "${VERSION}" LANGUAGES "NONE")
 
 message(STATUS "project: '${PROJECT_NAME}-${PROJECT_VERSION}'")
+
+set(CMAKE_UTIL_ONLY "0" CACHE BOOL "...")
+
+if("${CMAKE_UTIL_ONLY}")
+    return()
+endif()
 
 enable_language("C")
 enable_language("CXX")
@@ -200,7 +206,8 @@ if("${USE_CONAN}")
         )]]
         execute_process(
             COMMAND "${CONAN_COMMAND}" "install"
-                    "--output-folder" "${BASE_DIR}"
+                     "--envs-generation" "false"
+                    "--output-folder" "${PROJECT_SOURCE_DIR}/build"
                     "--user" "${CONAN_USER}"
                     "--channel" "${CONAN_CHANNEL}"
                     "${PROJECT_SOURCE_DIR}/build-conanfile.py"
@@ -221,6 +228,7 @@ if("${USE_CONAN}")
             )]]
             execute_process(
                 COMMAND "${CONAN_COMMAND}" "install"
+                         "--envs-generation" "false"
                         "--output-folder" "${CONAN_INSTALL_PREFIX}/test"
                         "--user" "${CONAN_USER}"
                         "--channel" "${CONAN_CHANNEL}"

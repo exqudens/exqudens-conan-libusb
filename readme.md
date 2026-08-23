@@ -1,12 +1,17 @@
 # exqudens-conan-libusb
 
+## cmake-variables
+
+01. `-DCMAKE_UTIL_ONLY=1` to download `util.cmake` file only.
+
 ## how-to-create-github-conan-package
 
-01. `cmake -P cmake/util.cmake -- conan_create_github_package URL https://github.com/libusb/libusb/archive/refs/tags/v1.0.26.zip EXPECTED_MD5 f929f80f6af30a0570a289c7c9b09399 NAME github-libusb VERSION 1.0.26 USER exqudens CHANNEL development CHECK_FILE README`
-01. *(optional)* check `conan list 'github-libusb/1.0.26:*'`
-01. *(optional)* check ``conan cache path 'github-libusb/1.0.26:${conan list-output-packages[0]}'``
-01. *(optional)* check ``ls -1a ${conan-cache-path-output}``
-01. *(optional)* `conan upload github-libusb/1.0.26 --remote gitlab`
+01. `cmake -DCMAKE_UTIL_ONLY=1 --preset windows.ninja.msvc-x64-x64.debug.shared`
+01. `cmake -P build/dependencies/direct_deploy/exqudens-cmake/cmake/util.cmake -- conan_export_pkg_zip ZIP_FILE_URL https://github.com/libusb/libusb/archive/refs/tags/v1.0.26.zip EXPECTED_MD5 f929f80f6af30a0570a289c7c9b09399 NAME github-libusb VERSION 1.0.26 USER exqudens CHANNEL development CHECK_FILE libusb-1.0.26/README`
+01. *(optional)* check `conan list 'github-libusb/1.0.26@exqudens/development:*'`
+01. *(optional)* check `conan cache path 'github-libusb/1.0.26@exqudens/development:${conan list-output-packages[0]}'`
+01. *(optional)* check `ls -1a ${conan-cache-path-output}`
+01. *(optional)* `conan upload github-libusb/1.0.26@exqudens/development --remote gitlab`
 
 ## how-to-test-all-presets
 
