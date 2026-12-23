@@ -13,10 +13,10 @@ class ConanConfiguration(ConanFile):
     def requirements(self):
         try:
             if self.user and self.channel:
-                self.requires(f"gtest/1.11.0.0@{self.user}/{self.channel}")
+                self.requires(f"gtest/1.18.0.0@{self.user}/{self.channel}")
                 self.requires(f"exqudens-cpp-log/1.0.0@{self.user}/{self.channel}")
             else:
-                self.requires("gtest/1.11.0.0")
+                self.requires("gtest/1.18.0.0")
                 self.requires("exqudens-cpp-log/1.0.0")
         except Exception as e:
             self.output.error(e)
